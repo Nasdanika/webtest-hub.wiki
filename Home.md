@@ -10,7 +10,7 @@ Guests can browse applications and test reports, administrators can add and dele
 In the future applications will be owned by the Hub (top-level applications) and by users. Each application will have members and owners groups. Members will be able to see application's test reports and owner will be able to manage members and owners, configure the application, and delete test sessions. It will be possible to set up applications as public - visible to anybody and private - visible only to members. Admins will manage Hub configuration and create top-level (hub-owned) applications.
 
 ## Binaries
-* [Windows x64](http://www.nasdanika.org/webtesthub/products>org.nasdanika.webtest.hub.product-win32.win32.x86_64.zip)
+* [Windows x64](http://www.nasdanika.org/webtesthub/products/org.nasdanika.webtest.hub.product-win32.win32.x86_64.zip)
 * [Linux x86_64](http://www.nasdanika.org/webtesthub/products/org.nasdanika.webtest.hub.product-linux.gtk.x86_64.zip)
 
 ## Installation
@@ -32,7 +32,13 @@ Nasdanika WebTest Hub can authenticate users using two mechanisms:
 * NTML authentication on Windows. For NTLM authentication user login shall be a fully qualified windows name (case insensitive), and password hash shall be set to null, i.e. a user can be authenticate either by NTLM or by the Hub, but not both at the same time (to avoid confusion). NTLM users shall open ``http://<hub host>:<hub port>/ntlm/index.html`` in their browsers.
 
 ## Script console
+Administrators has access to the script console to query and manipulate the hub repository objects in situations when required UI is not (yet) available. The script console executes JavaScript code on the server. Console's context objects are:
+* ``hub`` to navigate the model.
+* ``hubFactory`` to create new objects to add to the model.
+* ``context`` to access request, response and other non-model objects.
+* ``out`` - a PrintStream to output data.
+* ``err`` - a PrintStream to output error messages.
 
-## As a service
+## Running as a (Windows) service
 
 java  -Dorg.osgi.service.http.port=18080 -jar plugins\org.eclipse.equinox.launcher_1.3.0.v20140415-2008.jar
