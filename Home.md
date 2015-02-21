@@ -1,0 +1,1 @@
+Nasdanika WebTest Hub is a web application for publishing and hosting [Nasdanika WebTest](https://github.com/Nasdanika/server/wiki/webtest) reports. WebTest Hub is a [Nasdanika Foundation Server](https://github.com/Nasdanika/server/wiki) application.
