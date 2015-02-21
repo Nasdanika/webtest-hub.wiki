@@ -40,5 +40,8 @@ Administrators has access to the script console to query and manipulate the hub 
 * ``err`` - a PrintStream to output error messages.
 
 ## Running as a (Windows) service
+The easiest way to install WebTest Hub as a Windows service is to use [srvany](http://support.microsoft.com/kb/137890). However, this approach has a number of limitations. A better way is to use Java-specific solution, e.g. [Apache Commons Daemon](http://commons.apache.org/proper/commons-daemon/index.html). 
 
-java  -Dorg.osgi.service.http.port=18080 -jar plugins\org.eclipse.equinox.launcher_1.3.0.v20140415-2008.jar
+WebTest Hub is an Eclipse application and as such it can be started using Java command line: ``java <options from the ini file> -jar plugins\org.eclipse.equinox.launcher_1.3.0.v20140415-2008.jar``. The main class of the launcher jar is ``org.eclipse.equinox.launcher.Main``. Configure [``procrun``](http://commons.apache.org/proper/commons-daemon/procrun.html) or [``jsvc``](http://commons.apache.org/proper/commons-daemon/jsvc.html) accordingly.
+
+Currently there is no stop class/method to gracefully shutdown the framework. It will be provided in future releases.
