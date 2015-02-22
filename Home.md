@@ -29,7 +29,7 @@ To shutdown the Hub enter ``shutdown`` in the OSGi prompt and press enter. If th
 ## NTLM authentication
 Nasdanika WebTest Hub can authenticate users using two mechanisms:
 * Login/password credentials stored in the Hub's model repository (passwords are not stored in the repository, one-way passwords hashes are). Hub password users shall open ``http://<hub host>:<hub port>/index.html`` in their browsers.
-* NTML authentication on Windows. For NTLM authentication user login shall be a fully qualified windows name (case insensitive), and password hash shall be set to null, i.e. a user can be authenticate either by NTLM or by the Hub, but not both at the same time (to avoid confusion). NTLM users shall open ``http://<hub host>:<hub port>/ntlm/index.html`` in their browsers.
+* NTML authentication on Windows. For NTLM authentication user login shall be a fully qualified windows name (case insensitive), and password hash shall be set to null, i.e. a user can be authenticated either by NTLM or by the Hub, but not both at the same time (to avoid confusion). NTLM users shall open ``http://<hub host>:<hub port>/ntlm/index.html`` in their browsers.
 
 ## Script console
 Administrators has access to the script console to query and manipulate the hub repository objects in situations when required UI is not (yet) available. The script console executes JavaScript code on the server. Console's context objects are:
